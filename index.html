@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src data:; base-uri 'none'; form-action 'none'">
+<title>学术废话生成器 · 无用发明局</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+<symbol id="beaker" viewBox="0 0 32 32"><path d="M10 3h12M12 3v10L3.5 26Q2 29 6 29H26Q30 29 28.5 26L20 13V3" stroke-width="2.6"/><path fill="var(--accent)" stroke="none" d="M11 18q3-2 6 0t5 1l5 8H5Z"/><g fill="white" stroke="none"><circle cx="13" cy="22" r="1.6"/><circle cx="19.5" cy="24" r="1"/></g></symbol>
+<symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(-10 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></g></symbol>
+<symbol id="palette" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20c4 0-1-6 4-6h2c7 0 4-14-6-14Z"/><path stroke-width="3" d="M6.5 13h.01M8.4 8.4h.01M13 6.8h.01M17.4 10h.01"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3H18Q19 3 19 4V21L12 16L5 21V4Q5 3 6 3Z"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16Q3 16 3 14V5Q3 3 5 3H14Q16 3 16 5"/></symbol>
+<symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 18 5-5 4 4 5-7 4 5"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 8H21l-5-5m5 13H3l5 5"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 7M20 4v7h-7"/></symbol>
+<symbol id="star" viewBox="0 0 13 13"><path fill="#ffe01d" stroke="#301653" stroke-width="1" d="M5 1h3v3h2v1h2v3h-2v1H8v3H5V9H3V8H1V5h2V4h2z"/><path fill="#fff" stroke="none" d="M5 4h1v3H4V6h1z"/></symbol>
+</defs></svg>
+<div id="picker" hidden>
+<div class="picktop"><div class="logo"><svg><use href="#beaker"/></svg>无用发明局 <span> /　学术废话生成器</span></div><button id="back">返回实验室 ×</button></div>
+<div class="choose">
+<div class="intro"><div><h1>今天，<em>在哪儿编？</em></h1><p>选一个实验室开工。下次打开会记住你的选择，随时可以换肤。</p></div><button id="roll"><svg><use href="#dice"/></svg>帮我抽一套</button></div>
+<div id="tiles"></div>
+<div class="credit"><span>无用发明局　/　发明 03</span><span>网页版 1.0　·　本地生成</span></div>
+</div></div>
+<div id="app" hidden>
+<header><div class="top">
+<div class="logo"><svg><use href="#beaker"/></svg>无用发明局</div>
+<nav><button data-mode="trans">翻译器</button><button data-mode="roles">科研嘴替</button><button data-mode="brew">炼丹室</button></nav>
+<div class="actions"><button id="pause" aria-label="暂停动效" title="暂停动效">Ⅱ</button><button id="skin"><svg><use href="#palette"/></svg>换肤</button><button id="library"><svg><use href="#bookmark"/></svg>收藏夹</button></div>
+</div></header>
+<main>
+<div class="stage">
+<div class="hero">
+<div class="heading"><div id="kicker"></div><h1>学术废话生成器</h1><div id="sub"></div></div>
+<div id="guest"></div>
+<div id="mood"><div id="actor" role="img" aria-label="实验室研究员"></div><strong id="bubble"></strong></div>
+<div id="sky"><div id="pan">
+<canvas id="pixelScene" width="768" height="145" aria-hidden="true"></canvas>
+<button id="cat" class="hit" aria-label="摸摸小猫"></button><button id="flask" class="hit" aria-label="戳一下烧瓶"></button><button id="plant" class="hit" aria-label="给幼苗浇水"></button><button id="student" class="hit" aria-label="叫醒研究员"></button>
+</div><div id="speech" hidden role="status"></div></div>
+
+<button id="ocean" aria-label="点击水母发射声呐"><canvas id="sonar"></canvas></button>
+</div>
+<div class="studio">
+<div class="modeflow">
+<svg class="star"><use href="#star"/></svg>
+<button id="direction" title="切换方向，保留上一次输入"><span>大白话</span><svg><use href="#swap"/></svg><span>学术黑话</span></button>
+<div id="modeTitle"></div><svg class="star"><use href="#star"/></svg>
+</div>
+<div class="grid">
+<section class="panel input">
+<div class="line">
+<label class="select"><svg><use href="#dice"/></svg><select id="voice" aria-label="口吻或身份"></select></label>
+<button class="small" id="sample"><svg><use href="#again"/></svg>换个例句</button></div>
+<div class="entry"><textarea id="text" rows="3" maxlength="500" spellcheck="false" aria-label="输入原句"></textarea><button id="clear" aria-label="清空输入" title="清空输入">×</button><small id="count"></small></div>
+<div id="sliders" hidden></div>
+<div class="dose"><canvas id="vial" width="40" height="45" aria-hidden="true"></canvas><label for="dose" id="doseName">废话浓度</label><input id="dose" type="range" value="65" min="0" max="100"><output for="dose" id="value">65%</output><button id="max" title="一键拉满">拉满</button></div>
+<button id="generate" class="primary"></button>
+</section>
+<section class="panel answer">
+<div class="line"><span id="tag"></span><div class="tools">
+<button id="copyBtn" aria-label="复制结果" title="复制结果"><svg><use href="#copy"/></svg></button>
+<button id="fav" aria-label="收藏" title="收藏"><svg><use href="#bookmark"/></svg></button>
+<button id="poster" title="保存分享图" aria-label="保存分享图"><svg><use href="#picture"/></svg></button>
+</div></div>
+<div id="response" aria-live="polite"></div>
+<div id="reactions"><span id="reaction"></span><div id="wave"></div></div>
+<div class="line under"><span id="metrics"></span><button class="small" id="audit">鉴定报告</button><button id="redo" class="small"><svg><use href="#again"/></svg>再来一版</button></div>
+</section>
+</div></div><canvas id="fx" aria-hidden="true"></canvas>
+</div>
+<footer><button id="tips">怎么玩？</button><span id="hint"></span><span>网页版 1.0　·　仅供娱乐</span></footer></main>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="line"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="forward.js"></script>
+<script src="modes.js"></script>
+<script src="characters.js"></script>
+<script src="scenes.js"></script>
+<script src="app.js"></script></body></html>
